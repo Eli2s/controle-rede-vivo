@@ -32,20 +32,26 @@ Tem um cache em background que atualiza a cada 30 segundos, então a interface r
 Instala as dependências:
 
 ```bash
-pip install flask requests
+pip install -r requirements.txt
 ```
 
 ---
 
 ## Configuração
 
-Abre o `controle_rede.py` e edita as primeiras linhas com as credenciais do seu roteador:
+Copie o modelo e preencha a senha do seu roteador:
 
-```python
-ROUTER_IP = "192.168.15.1"
-USERNAME  = "admin"
-PASSWORD  = "sua_senha_aqui"
+```bash
+cp .env.example .env
 ```
+
+```env
+ROUTER_IP=192.168.15.1
+ROUTER_USER=admin
+ROUTER_PASS=sua_senha_aqui
+```
+
+O `.env` fica só na sua máquina (está no `.gitignore`). Sem `ROUTER_PASS` o script não inicia.
 
 ---
 
